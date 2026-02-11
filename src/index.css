@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 97%;
+    --background-secondary: 207 35% 95%;
+    --foreground: 220 15% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 12%;
+    --primary: 207 30% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 20% 97%;
+    --secondary-foreground: 220 15% 12%;
+    --muted: 210 15% 92%;
+    --muted-foreground: 220 8% 46%;
+    --accent: 207 30% 42%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 10% 88%;
+    --input: 220 10% 88%;
+    --ring: 207 30% 42%;
+    --radius: 0.375rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+  }
+}
+
+@layer components {
+  .section-pinned {
+    @apply relative w-screen h-screen overflow-hidden;
+  }
+  
+  .text-label {
+    @apply text-xs font-semibold tracking-[0.18em] uppercase;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-3.5 text-sm font-medium tracking-wide transition-all duration-300;
+    @apply bg-[#4A6C8C] text-white;
+    @apply hover:bg-[#3d5a75] hover:-translate-y-0.5;
+    @apply active:scale-[0.98];
+    border-radius: 6px;
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-8 py-3.5 text-sm font-medium tracking-wide transition-all duration-300;
+    @apply bg-transparent text-[#1A1D23] border border-[#1A1D23]/20;
+    @apply hover:bg-[#1A1D23]/5 hover:-translate-y-0.5;
+    @apply active:scale-[0.98];
+    border-radius: 6px;
+  }
+  
+  .text-link {
+    @apply relative inline-flex items-center text-sm font-medium text-[#4A6C8C] transition-colors duration-300;
+    @apply hover:text-[#3d5a75];
+  }
+  
+  .text-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-px bg-current;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  
+  .text-link:hover::after {
+    transform: scaleX(1);
+  }
+  
+  .grain-overlay {
+    @apply fixed inset-0 pointer-events-none z-[1000];
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.04;
+    mix-blend-mode: multiply;
+  }
+  
+  .vignette-overlay {
+    @apply absolute inset-0 pointer-events-none;
+    background: radial-gradient(circle at 50% 45%, rgba(0,0,0,0) 0%, rgba(0,0,0,0.18) 100%);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
